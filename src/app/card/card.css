@@ -1,0 +1,150 @@
+/* Shopping site styles for product grid and cards */
+:root{
+	--primary:#0d6efd;
+	--accent:#ff6b6b;
+	--bg:#f6f7fb;
+	--card-bg:#ffffff;
+	--muted:#6c757d;
+	--radius:10px;
+	--gap:16px;
+	--max-width:1200px;
+}
+
+body {
+	background: var(--bg);
+	font-family: "Segoe UI", Roboto, Arial, sans-serif;
+	color: #222;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	margin: 0;
+	padding: 0;
+}
+
+.container {
+	max-width: var(--max-width);
+	margin: 24px auto;
+	padding: 0 16px;
+}
+
+.products-grid {
+	display:grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: var(--gap);
+	align-items:start;
+	margin-top:18px;
+}
+
+.product-card {
+	background: var(--card-bg);
+	border-radius: var(--radius);
+	overflow: hidden;
+	box-shadow: 0 6px 18px rgba(17,24,39,0.06);
+	transition: transform .18s ease, box-shadow .18s ease;
+	display:flex;
+	flex-direction:column;
+	height: 100%;
+	position:relative;
+}
+
+.product-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 18px 40px rgba(17,24,39,0.12);
+}
+
+.product-image {
+	width:100%;
+	height:200px;
+	background:#f0f0f0;
+	display:block;
+}
+.product-image img {
+	width:100%;
+	height:100%;
+	object-fit:contain;
+	display:block;
+}
+
+.product-body {
+	padding:12px 14px;
+	display:flex;
+	flex-direction:column;
+	gap:8px;
+	flex:1;
+}
+.product-title {
+	font-size:0.98rem;
+	font-weight:600;
+	margin:0;
+	color:#111827;
+}
+.product-desc {
+	font-size:0.86rem;
+	color:var(--muted);
+	margin:0;
+	flex:1;
+}
+
+.product-meta {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:8px;
+	margin-top:8px;
+}
+.price {
+	font-weight:700;
+	color:#111827;
+	font-size:1.05rem;
+}
+.price .old {
+	font-weight:500;
+	color:var(--muted);
+	text-decoration:line-through;
+	font-size:0.85rem;
+	margin-left:8px;
+}
+
+.btn {
+	display:inline-flex;
+	align-items:center;
+	gap:8px;
+	padding:8px 12px;
+	border-radius:8px;
+	border:none;
+	cursor:pointer;
+	font-weight:600;
+	transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn-primary {
+	background: var(--primary);
+	color:#000000;
+	box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+}
+.btn-primary:hover { transform:translateY(-3px); }
+.btn-ghost {
+	background:transparent;
+	border:1px solid rgba(0,0,0,0.06);
+	color:#111;
+}
+
+.badge {
+	position:absolute;
+	top:12px;
+	left:12px;
+	padding:6px 8px;
+	background: var(--accent);
+	color:#fff;
+	font-size:0.75rem;
+	border-radius:8px;
+	font-weight:700;
+	box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+}
+
+@media (max-width:600px){
+	.product-image { height:140px; }
+	.products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:12px; }
+}
+
+.text-muted { color: var(--muted); font-size:0.85rem; }
+.center { text-align:center; }
+

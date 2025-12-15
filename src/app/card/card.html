@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let item of product">
+      <div class="badge" *ngIf="item.badge">{{ item.badge }}</div>
+      <div class="product-image">
+        <img [src]="item.image" [alt]="item.title || 'Product image'" loading="lazy" />
+      </div>
+      <div class="product-body">
+        <h4 class="product-title">{{ item.title }}</h4>
+        <p class="product-desc" *ngIf="item.description">{{ item.description }}</p>
+        <div class="product-meta">
+          <div class="price">
+            {{ item.price }}
+            <span class="old" *ngIf="item.oldPrice">{{ item.oldPrice }}</span>
+          </div>
+          <a class="btn btn-primary" [routerLink]="['/singleview-list', item.id]">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

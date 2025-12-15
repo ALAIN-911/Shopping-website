@@ -1,0 +1,21 @@
+<div class="container product-detail">
+  <div class="back-link">
+    <a routerLink="/alan" class="btn btn-ghost">← Back to Products</a>
+  </div>
+
+  <div *ngIf="singleproduct" class="product-layout">
+    <div class="product-image-section">
+      <img [src]="singleproduct.image" [alt]="singleproduct.title" loading="lazy" />
+    </div>
+
+    <div class="product-info-section">
+      <h1>{{ singleproduct.title }}</h1>
+      <p><strong>Price:</strong> ${{ singleproduct.price }}</p>
+      <p><strong>Description:</strong> {{ singleproduct.description }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="!singleproduct" class="loading-state">
+    <p>Loading product details...</p>
+  </div>
+</div>
